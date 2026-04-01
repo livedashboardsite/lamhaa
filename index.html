@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lamhaa — Har Lamha Khaas</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FDD835;
+    --deep-yellow: #F9A825;
+    --orange: #E8721C;
+    --brown: #5C2D0A;
+    --deep-brown: #3B1A04;
+    --cream: #FFF8E7;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: var(--deep-brown);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 5%;
+  }
+  .nav-logo {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.6rem; font-weight: 800;
+    color: var(--yellow);
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-cta {
+    background: var(--orange); color: white;
+    padding: 8px 20px; border-radius: 30px;
+    font-weight: 600; font-size: 0.85rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--deep-yellow); color: var(--brown); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 120px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(232,114,28,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(92,45,10,0.12) 0%, transparent 50%);
+  }
+  .hero-tag {
+    background: var(--deep-brown); color: var(--yellow);
+    padding: 6px 18px; border-radius: 30px;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    color: var(--deep-brown);
+    line-height: 1.05;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero p {
+    max-width: 540px;
+    font-size: 1.1rem; color: var(--brown);
+    margin: 1.2rem auto 2rem;
+    font-weight: 400; line-height: 1.6;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--deep-brown); color: var(--yellow);
+    padding: 14px 32px; border-radius: 40px;
+    font-weight: 700; font-size: 1rem;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59,26,4,0.3); }
+  .btn-outline {
+    background: transparent; color: var(--deep-brown);
+    padding: 14px 32px; border-radius: 40px;
+    font-weight: 700; font-size: 1rem;
+    text-decoration: none; border: 2.5px solid var(--deep-brown); cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { background: var(--deep-brown); color: var(--yellow); }
+
+  .hero-wave {
+    position: absolute; bottom: -2px; left: 0; width: 100%;
+  }
+
+  /* TAGLINE STRIP */
+  .strip {
+    background: var(--deep-brown);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .strip-inner {
+    display: inline-block;
+    animation: marquee 18s linear infinite;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem; font-weight: 700;
+    color: var(--yellow);
+    letter-spacing: 1px;
+  }
+  .strip-inner span { margin: 0 2rem; }
+  .strip-inner .dot { color: var(--orange); }
+
+  /* ABOUT */
+  .about {
+    padding: 90px 5%;
+    display: flex; align-items: center; gap: 5%;
+    max-width: 1100px; margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .about-text { flex: 1; min-width: 280px; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 3px; color: var(--orange); margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; color: var(--deep-brown);
+    line-height: 1.15; margin-bottom: 1.2rem;
+  }
+  .about-text p { font-size: 1rem; line-height: 1.75; color: #6b3a1f; }
+  .about-visual {
+    flex: 1; min-width: 260px;
+    background: var(--yellow);
+    border-radius: 24px;
+    padding: 40px;
+    display: flex; flex-direction: column; gap: 1rem;
+    border: 3px solid var(--deep-brown);
+    box-shadow: 8px 8px 0 var(--deep-brown);
+  }
+  .about-stat { text-align: center; }
+  .about-stat .num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.8rem; font-weight: 800; color: var(--orange); display: block;
+  }
+  .about-stat .lbl { font-size: 0.85rem; font-weight: 600; color: var(--brown); }
+
+  /* PRODUCTS */
+  .products {
+    background: var(--deep-brown);
+    padding: 90px 5%;
+  }
+  .products-head { text-align: center; margin-bottom: 3rem; }
+  .products-head .section-label { color: var(--yellow); }
+  .products-head .section-title { color: var(--yellow); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .product-card {
+    background: var(--yellow);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 3px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .product-card:hover { transform: translateY(-6px); border-color: var(--orange); }
+  .product-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+  .product-card h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.2rem; font-weight: 800; color: var(--deep-brown);
+    margin-bottom: 0.5rem;
+  }
+  .product-card p { font-size: 0.85rem; color: var(--brown); line-height: 1.5; }
+
+  /* WHY */
+  .why {
+    padding: 90px 5%;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .why-head { text-align: center; margin-bottom: 3rem; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .why-card {
+    background: white;
+    border-radius: 18px;
+    padding: 2rem;
+    border-left: 5px solid var(--orange);
+    box-shadow: 0 4px 20px rgba(92,45,10,0.08);
+    transition: transform 0.2s;
+  }
+  .why-card:hover { transform: translateY(-4px); }
+  .why-icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+  .why-card h3 { font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 700; color: var(--deep-brown); margin-bottom: 0.4rem; }
+  .why-card p { font-size: 0.85rem; color: #7a4020; line-height: 1.5; }
+
+  /* INSTAGRAM */
+  .instagram {
+    background: var(--yellow);
+    padding: 80px 5%;
+    text-align: center;
+  }
+  .instagram .section-title { color: var(--deep-brown); }
+  .instagram p { margin: 0.8rem auto 2rem; max-width: 480px; font-size: 1rem; color: var(--brown); }
+  .ig-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--deep-brown); color: var(--yellow);
+    padding: 14px 30px; border-radius: 40px;
+    font-weight: 700; text-decoration: none; font-size: 0.95rem;
+    transition: transform 0.2s;
+  }
+  .ig-btn:hover { transform: scale(1.04); }
+
+  /* CONTACT */
+  .contact {
+    background: var(--deep-brown);
+    padding: 80px 5%;
+    text-align: center;
+  }
+  .contact .section-label { color: var(--orange); }
+  .contact .section-title { color: var(--yellow); margin-bottom: 1rem; }
+  .contact p { color: #c9956b; margin-bottom: 2rem; }
+  .contact-form {
+    max-width: 480px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .contact-form input, .contact-form textarea {
+    padding: 14px 18px;
+    border-radius: 12px; border: 2px solid transparent;
+    background: rgba(255,255,255,0.1);
+    color: white; font-size: 0.95rem; font-family: 'Poppins', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.45); }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--yellow); }
+  .contact-form textarea { height: 110px; resize: none; }
+  .contact-form button {
+    background: var(--yellow); color: var(--deep-brown);
+    padding: 14px; border: none; border-radius: 12px;
+    font-weight: 700; font-size: 1rem; cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.2s;
+  }
+  .contact-form button:hover { background: var(--orange); color: white; }
+
+  /* FOOTER */
+  footer {
+    background: #1a0a02;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.8rem;
+  }
+  footer span { color: var(--yellow); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Lamhaa</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get In Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-tag">🚀 A New Revolution in Taste</span>
+  <h1>Har Lamha<br><span>Khaas</span> Hai</h1>
+  <p>Traditional Indian snacks, reimagined. Bold flavours rooted in authenticity — crafted for every moment worth celebrating.</p>
+  <div class="hero-btns">
+    <a href="#products" class="btn-primary">Explore Snacks</a>
+    <a href="#about" class="btn-outline">Our Story</a>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#3B1A04"/>
+  </svg>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span>🍿 Traditional Indian Snacks</span><span class="dot">✦</span>
+    <span>🔥 A New Revolution in Taste</span><span class="dot">✦</span>
+    <span>✨ Har Lamha Khaas</span><span class="dot">✦</span>
+    <span>🛒 Now Available Offline</span><span class="dot">✦</span>
+    <span>🍿 Traditional Indian Snacks</span><span class="dot">✦</span>
+    <span>🔥 A New Revolution in Taste</span><span class="dot">✦</span>
+    <span>✨ Har Lamha Khaas</span><span class="dot">✦</span>
+    <span>🛒 Now Available Offline</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Desi Flavours,<br>Reimagined</h2>
+    <p>Lamhaa was born with a simple belief — every snack should taste like a memory. We bring traditional Indian flavours back to life with modern packaging, consistent quality, and bold taste that keeps you coming back. Launched in offline markets, we're on a mission to make every moment worth munching.</p>
+  </div>
+  <div class="about-visual">
+    <div class="about-stat"><span class="num">100%</span><span class="lbl">Traditional Recipes</span></div>
+    <div style="width:100%;height:2px;background:var(--deep-brown);opacity:0.15"></div>
+    <div class="about-stat"><span class="num">🏪</span><span class="lbl">Available in Offline Stores</span></div>
+    <div style="width:100%;height:2px;background:var(--deep-brown);opacity:0.15"></div>
+    <div class="about-stat"><span class="num">🔥</span><span class="lbl">Bold, Authentic Taste</span></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-head">
+    <p class="section-label">What We Make</p>
+    <h2 class="section-title">Our Snack Range</h2>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <span class="product-icon">🌶️</span>
+      <h3>Spicy Masala Mix</h3>
+      <p>Bold heat, layered with traditional Indian spices that linger.</p>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">🥜</span>
+      <h3>Namkeen Bites</h3>
+      <p>Crispy, salty, perfectly balanced — the classic Indian snack, elevated.</p>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">🍋</span>
+      <h3>Tangy Chaat Crunch</h3>
+      <p>That street-food chaat flavour, packed into every bite.</p>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">🧄</span>
+      <h3>Garlic & Herb Snacks</h3>
+      <p>Fragrant, savoury, and deeply satisfying — inspired by home-cooked flavours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="why-head">
+    <p class="section-label">Why Lamhaa</p>
+    <h2 class="section-title">What Makes Us Different</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">🇮🇳</span>
+      <h3>Rooted in Tradition</h3>
+      <p>Every recipe is inspired by India's rich snacking culture, not factory formulas.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">✅</span>
+      <h3>Quality You Can Taste</h3>
+      <p>No compromise on ingredients. Real spices, real flavour, every single time.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🛍️</span>
+      <h3>Accessible Everywhere</h3>
+      <p>Available in your local stores — no need to go online to get your fix.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">💥</span>
+      <h3>Bold Branding</h3>
+      <p>We don't blend in. Lamhaa stands out on every shelf it sits on.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="instagram">
+  <p class="section-label">Follow Along</p>
+  <h2 class="section-title">We're Live on Instagram 📸</h2>
+  <p>Join the Lamhaa community — challenges, behind-the-scenes, product drops, and more.</p>
+  <a href="https://www.instagram.com/hello.lamhaa/" target="_blank" class="ig-btn">
+    📷 @hello.lamhaa
+  </a>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="section-label">Say Hello</p>
+  <h2 class="section-title">Get In Touch</h2>
+  <p>Retail inquiries, collaborations, or just want to share feedback — we're listening.</p>
+  <form class="contact-form" onsubmit="return false;">
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Email Address">
+    <textarea placeholder="Your Message"></textarea>
+    <button type="submit">Send Message 🚀</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 <span>Lamhaa</span> — Har Lamha Khaas ✨</p>
+</footer>
+
+</body>
+</html>
